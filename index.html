@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arekbot - AI Chatbot dari Jawa Timur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-message { animation: fadeIn 0.3s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
+
+  <!-- Landing Page -->
+  <div id="landingPage">
+    <nav class="sticky top-0 z-50 bg-black/30 backdrop-blur-md border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+        <div class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
+          <span class="text-4xl">🐊</span> Arekbot
+        </div>
+        <button onclick="toggleMenu()" class="md:hidden text-2xl">☰</button>
+        <ul id="navMenu" class="hidden md:flex gap-6">
+          <li><a href="#home" class="hover:text-purple-400 transition">Beranda</a></li>
+          <li><a href="#tentang" class="hover:text-purple-400 transition">Tentang</a></li>
+          <li><a href="#fitur" class="hover:text-purple-400 transition">Fitur</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <section id="home" class="max-w-7xl mx-auto px-4 py-20 text-center">
+      <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-purple-400 via-pink-500 to-purple-600 bg-clip-text text-transparent animate-pulse">
+        Selamat Datang di Arekbot
+      </h1>
+      <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-3xl mx-auto">
+        Platform Chatbot AI Inovatif untuk Edukasi & Pemberdayaan Digital dari Jawa Timur
+      </p>
+      <div class="flex flex-col items-center gap-4">
+        <button onclick="mulaiChat()" class="bg-gradient-to-r from-purple-500 to-pink-600 px-16 py-6 rounded-full font-bold text-2xl hover:scale-105 transition shadow-2xl">
+          🚀 Mulai Sekarang
+        </button>
+        <button onclick="bukaRiwayat()" class="bg-white/10 border border-white/20 px-10 py-3 rounded-full font-semibold text-lg hover:bg-white/20 transition">
+          📚 Riwayat Percakapan
+        </button>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 py-12 space-y-10">
+      <section id="tentang" class="bg-white/5 backdrop-blur-md rounded-3xl p-10 border border-white/10">
+        <h2 class="text-3xl font-bold text-purple-400 mb-6">Tentang Arekbot</h2>
+        <div class="text-white space-y-4 leading-relaxed">
+          <p><strong class="text-purple-400">AREKBOT</strong> adalah aplikasi chatbot berbasis kecerdasan buatan (AI) yang dirancang untuk membantu proses pembelajaran para pelajar.</p>
+          <p>Arekbot bisa menjawab berbagai pertanyaan - mulai dari pelajaran, teknologi, hiburan, game, anime, dan topik apapun lainnya!</p>
+          <p class="text-purple-400 font-semibold">Dibuat dengan dedikasi oleh generasi muda Jawa Timur! 🚀</p>
+        </div>
+      </section>
+
+      <section id="fitur" class="bg-white/5 backdrop-blur-md rounded-3xl p-10 border border-white/10">
+        <h2 class="text-3xl font-bold text-purple-400 mb-6">Fitur Unggulan</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-purple-500/10 hover:scale-105 transition">
+            <div class="text-5xl mb-4">⚡</div>
+            <h3 class="text-xl font-semibold text-purple-400 mb-2">Respon Cepat</h3>
+            <p class="text-gray-300">Dapatkan jawaban instan</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-purple-500/10 hover:scale-105 transition">
+            <div class="text-5xl mb-4">🧠</div>
+            <h3 class="text-xl font-semibold text-purple-400 mb-2">Memori Cerdas</h3>
+            <p class="text-gray-300">Mengingat percakapan Anda</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-purple-500/10 hover:scale-105 transition">
+            <div class="text-5xl mb-4">📚</div>
+            <h3 class="text-xl font-semibold text-purple-400 mb-2">Edukatif</h3>
+            <p class="text-gray-300">Dirancang untuk pembelajaran</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 text-center hover:bg-purple-500/10 hover:scale-105 transition">
+            <div class="text-5xl mb-4">🎮</div>
+            <h3 class="text-xl font-semibold text-purple-400 mb-2">Fleksibel</h3>
+            <p class="text-gray-300">Topik apa saja bisa dibahas</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="bg-white/5 backdrop-blur-md rounded-3xl p-10 border border-white/10 text-center">
+        <div class="text-6xl mb-4">🐊</div>
+        <h2 class="text-3xl font-bold text-purple-400 mb-4">Siap Mencoba Arekbot?</h2>
+        <p class="text-gray-300 mb-8">Bergabunglah dan rasakan pengalaman AI yang berbeda</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button onclick="mulaiChat()" class="bg-gradient-to-r from-purple-500 to-pink-600 px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition shadow-lg">
+            🚀 Mulai Chat
+          </button>
+          <button onclick="bukaKontak()" class="bg-gradient-to-r from-yellow-500 to-orange-600 px-10 py-4 rounded-full font-semibold text-lg hover:scale-105 transition shadow-lg">
+            📧 Hubungi Kami
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="bg-black/50 border-t border-white/10 py-10 mt-20">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <div class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent flex items-center justify-center gap-2 mb-4">
+          <span class="text-4xl">🐊</span> Arekbot
+        </div>
+        <p class="text-gray-400 mb-6">Platform Chatbot AI Inovatif dari Jawa Timur</p>
+        <div class="bg-white/10 rounded-2xl p-6 max-w-md mx-auto mb-6">
+          <p class="text-white font-semibold mb-2">📱 Hubungi Kami</p>
+          <p class="text-purple-400">0856-4827-7958 (Bintang)</p>
+          <p class="text-purple-400">0812-1922-6698 (Rei)</p>
+        </div>
+        <p class="text-gray-500 text-sm">© 2025 Arekbot. Made in Jawa Timur 🇮🇩</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Chat Page -->
+  <div id="chatPage" style="display: none;" class="min-h-screen flex flex-col">
+    <nav class="bg-black/30 backdrop-blur-md border-b border-white/10 px-4 py-4">
+      <div class="max-w-7xl mx-auto flex justify-between items-center">
+        <div class="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
+          <span class="text-4xl">🐊</span> Arekbot Chat
+        </div>
+        <button onclick="keluarChat()" class="bg-red-500/20 hover:bg-red-500/40 px-6 py-2 rounded-full font-semibold transition border border-red-500/50">
+          ← Keluar
+        </button>
+      </div>
+    </nav>
+
+    <div class="flex-1 overflow-hidden flex flex-col max-w-7xl w-full mx-auto px-4 py-6">
+      <div id="chatMessages" class="flex-1 overflow-y-auto space-y-4 mb-4 pr-2"></div>
+      
+      <div class="bg-black/30 backdrop-blur-md rounded-2xl p-4 border border-white/10">
+        <div class="flex gap-2">
+          <input type="text" id="chatInput" placeholder="Ketik pertanyaan Anda..." class="flex-1 bg-white/10 border border-white/20 rounded-full px-6 py-4 text-white placeholder-gray-400 focus:outline-none focus:border-purple-500">
+          <button onclick="kirimPesan()" class="bg-gradient-to-r from-purple-500 to-pink-600 px-8 py-4 rounded-full font-semibold hover:scale-105 transition shadow-lg">
+            📤
+          </button>
+        </div>
+        <p class="text-xs text-gray-400 mt-2 text-center">💡 Arekbot akan mengingat semua percakapan Anda</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kontak -->
+  <div id="modalKontak" style="display: none;" class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-slate-900 to-purple-900 rounded-3xl p-8 max-w-md w-full border border-purple-500/30">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-purple-400">📧 Hubungi Kami</h2>
+        <button onclick="tutupKontak()" class="text-4xl text-purple-400 hover:text-purple-300">&times;</button>
+      </div>
+      <div class="space-y-4">
+        <div class="bg-white/10 rounded-2xl p-6 border border-white/20 text-center">
+          <div class="text-4xl mb-3">📱</div>
+          <p class="text-white text-lg font-semibold mb-2">0856-4827-7958</p>
+          <p class="text-purple-400">(Bintang)</p>
+        </div>
+        <div class="bg-white/10 rounded-2xl p-6 border border-white/20 text-center">
+          <div class="text-4xl mb-3">📱</div>
+          <p class="text-white text-lg font-semibold mb-2">0812-1922-6698</p>
+          <p class="text-purple-400">(Rei)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Riwayat -->
+  <div id="modalRiwayat" style="display: none;" class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4">
+    <div class="bg-gradient-to-br from-slate-900 to-purple-900 rounded-3xl p-8 max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-purple-500/30">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-3xl font-bold text-purple-400">📚 Riwayat Percakapan</h2>
+        <button onclick="tutupRiwayat()" class="text-4xl text-purple-400">&times;</button>
+      </div>
+      <div id="riwayatContent">
+        <p class="text-center text-gray-400">Belum ada riwayat percakapan</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Global State dengan LocalStorage
+    let riwayatChat = [];
+    let pesanChat = [
+      { role: 'user', text: 'Halo Arekbot!' },
+      { role: 'bot', text: 'Halo! Saya Arekbot, asisten AI pintar dari Jawa Timur. Saya bisa bantu kamu dengan berbagai hal - mulai dari pelajaran, teknologi, hiburan, game, anime, atau topik apapun yang kamu mau bahas! Ada yang bisa saya bantu?' }
+    ];
+    let sedangMemuat = false;
+    let chatIdSekarang = null;
+
+    // Load riwayat dari localStorage saat halaman dimuat
+    function muatRiwayat() {
+      const saved = localStorage.getItem('arekbot_riwayat');
+      if (saved) {
+        try {
+          riwayatChat = JSON.parse(saved);
+          console.log('✅ Riwayat dimuat:', riwayatChat.length, 'percakapan');
+        } catch (e) {
+          console.error('Error loading riwayat:', e);
+          riwayatChat = [];
+        }
+      }
+    }
+
+    // Simpan riwayat ke localStorage
+    function simpanRiwayatKeStorage() {
+      try {
+        localStorage.setItem('arekbot_riwayat', JSON.stringify(riwayatChat));
+        console.log('✅ Riwayat disimpan');
+      } catch (e) {
+        console.error('Error saving riwayat:', e);
+      }
+    }
+
+    // Inisialisasi saat halaman load
+    window.addEventListener('DOMContentLoaded', function() {
+      muatRiwayat();
+      console.log('✅ Arekbot siap digunakan!');
+    });
+
+    // Mock AI Response dengan kemampuan lengkap
+    function getResponAI(pesan) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+          const msg = pesan.toLowerCase();
+          
+          // Sapaan
+          if (msg.includes('halo') || msg.includes('hai') || msg.includes('hi')) {
+            resolve('Halo juga! Saya Arekbot, asisten AI pintar dari Jawa Timur. Ada yang bisa saya bantu hari ini? 😊');
+          } 
+          else if (msg.includes('siapa kamu') || msg.includes('siapa nama')) {
+            resolve('Saya Arekbot! Asisten AI yang dibuat oleh siswa dari Jawa Timur. Saya bisa membantu kamu dengan berbagai topik - pelajaran, teknologi, hiburan, game, dan banyak lagi! 🐊');
+          }
+          else if (msg.includes('apa kabar') || msg.includes('gimana')) {
+            resolve('Kabar saya baik! Terima kasih sudah bertanya. Bagaimana kabar kamu? Ada yang ingin kamu tanyakan atau diskusikan? 😊');
+          }
+          
+          // === BIOLOGI ===
+          else if (msg.includes('ekosistem')) {
+            resolve('🌿 Ekosistem adalah suatu sistem ekologi yang terbentuk oleh hubungan timbal balik antara makhluk hidup dengan lingkungannya.\n\nKomponen ekosistem:\n• Biotik: makhluk hidup (produsen, konsumen, dekomposer)\n• Abiotik: benda mati (air, tanah, udara, cahaya, suhu)\n\nContoh: ekosistem hutan, sawah, danau, laut. Mau tahu lebih detail tentang rantai makanan atau siklus ekosistem? 🌱');
+          }
+          else if (msg.includes('fotosintesis')) {
+            resolve('🌞 Fotosintesis adalah proses tumbuhan mengubah energi cahaya menjadi energi kimia (glukosa).\n\nRumus sederhana:\n6CO₂ + 6H₂O + cahaya → C₆H₁₂O₆ + 6O₂\n\nProses terjadi di kloroplas, menghasilkan:\n• Glukosa (makanan)\n• Oksigen (O₂)\n\nMakanya tumbuhan disebut produsen! Ada pertanyaan lain tentang biologi? 🍃');
+          }
+          else if (msg.includes('sel') && msg.includes('biologi')) {
+            resolve('🔬 Sel adalah unit terkecil makhluk hidup. Ada 2 jenis:\n\n1. Sel Prokariotik (tanpa membran inti):\n   - Contoh: bakteri\n\n2. Sel Eukariotik (ada membran inti):\n   - Contoh: sel hewan & tumbuhan\n\nBagian sel: membran, sitoplasma, nukleus, mitokondria, ribosom. Mau bahas organel sel lebih detail? 🧫');
+          }
+          else if (msg.includes('dna') || msg.includes('genetika')) {
+            resolve('🧬 DNA (Deoxyribonucleic Acid) adalah molekul yang membawa informasi genetik.\n\nStruktur DNA:\n• Bentuk double helix (tangga berpilin)\n• Basa nitrogen: A-T, G-C\n• Fungsi: menyimpan & mewariskan sifat\n\nDNA → RNA → Protein (dogma sentral biologi)\n\nMau tahu tentang kromosom atau pewarisan sifat? 🔬');
+          }
+          
+          // === KIMIA ===
+          else if (msg.includes('atom')) {
+            resolve('⚛️ Atom adalah partikel terkecil dari unsur yang masih memiliki sifat unsur tersebut.\n\nBagian atom:\n• Proton (+) di inti\n• Neutron (netral) di inti\n• Elektron (-) mengelilingi inti\n\nRumus:\n• Nomor atom = jumlah proton\n• Nomor massa = proton + neutron\n\nContoh: ₆C¹² → 6 proton, 6 neutron, 6 elektron\n\nMau belajar tentang ikatan kimia atau tabel periodik? ⚗️');
+          }
+          else if (msg.includes('ikatan kimia')) {
+            resolve('🔗 Ikatan kimia adalah gaya tarik antara atom. Ada 3 jenis:\n\n1. Ikatan Ionik:\n   - Transfer elektron\n   - Contoh: NaCl (garam)\n\n2. Ikatan Kovalen:\n   - Berbagi elektron\n   - Contoh: H₂O, CO₂\n\n3. Ikatan Logam:\n   - Elektron bebas bergerak\n   - Contoh: Fe, Cu\n\nMau bahas Lewis atau elektron valensi? ⚗️');
+          }
+          else if (msg.includes('ph') || msg.includes('asam basa')) {
+            resolve('🧪 pH adalah ukuran keasaman/kebasaan larutan.\n\nSkala pH: 0-14\n• pH < 7 = Asam (HCl, cuka)\n• pH = 7 = Netral (air)\n• pH > 7 = Basa (NaOH, sabun)\n\nRumus:\npH = -log[H⁺]\n\nIndikator:\n• Lakmus merah → biru (basa)\n• Lakmus biru → merah (asam)\n\nMau tahu tentang reaksi asam basa? 🔬');
+          }
+          else if (msg.includes('tabel periodik')) {
+            resolve('📊 Tabel Periodik adalah susunan unsur berdasarkan nomor atom.\n\nGolongan penting:\n• Golongan IA: Alkali (Li, Na, K)\n• Golongan VIIA: Halogen (F, Cl, Br)\n• Golongan VIIIA: Gas Mulia (He, Ne, Ar)\n\nPeriode = jumlah kulit elektron\nGolongan = elektron valensi\n\nMau tahu sifat unsur tertentu? ⚛️');
+          }
+          
+          // === GAME & HIBURAN ===
+          else if (msg.includes('game populer') || msg.includes('game apa saja') || (msg.includes('game') && (msg.includes('populer') || msg.includes('saat ini')))) {
+            resolve('🎮 GAME POPULER 2024-2025 (DATA LENGKAP)\n\n📱 MOBILE GAMES:\n\n1️⃣ MOBILE LEGENDS: Bang Bang\n• Genre: MOBA (Multiplayer Online Battle Arena)\n• Developer: Moonton\n• Players: 100+ juta aktif di Indonesia\n• Fitur: 5v5 battle, 120+ hero, rank system\n• Esports: MPL Indonesia, M-Series World Championship\n• Kenapa Populer: Gameplay cepat (10-20 menit), gratis, komunitas besar\n\n2️⃣ GENSHIN IMPACT\n• Genre: Open World Action RPG\n• Developer: HoYoverse (miHoYo)\n• Players: 60+ juta worldwide, 5+ juta Indonesia\n• Fitur: Explore Teyvat, 70+ karakter, gacha system, co-op\n• Update rutin setiap 6 minggu dengan region baru\n• Kenapa Populer: Grafis console-level, cerita mendalam, gratis (gacha)\n\n3️⃣ FREE FIRE\n• Genre: Battle Royale\n• Developer: Garena\n• Players: 150+ juta download Indonesia (terbesar di dunia!)\n• Fitur: 50 pemain, match 10 menit, 40+ karakter unik\n• Esports: FFWS, FFIC dengan hadiah miliaran\n• Kenapa Populer: Ringan (RAM 1GB bisa), cepat, cocok HP kentang\n\n4️⃣ PUBG MOBILE\n• Genre: Battle Royale\n• Developer: Tencent/Krafton\n• Players: 30+ juta Indonesia\n• Fitur: 100 pemain, map realistis, mode beragam\n• Grafis HD & realistis\n• Kenapa Populer: Gameplay taktis, grafis bagus, mode banyak\n\n5️⃣ CALL OF DUTY MOBILE\n• Genre: FPS (First Person Shooter)\n• Players: 20+ juta Indonesia\n• Fitur: Multiplayer, Battle Royale, Zombies\n• Map legendaris dari COD console\n\n6️⃣ HONKAI STAR RAIL\n• Genre: Turn-Based RPG\n• Developer: HoYoverse\n• Players: 10+ juta Indonesia (baru 2023)\n• Sistem combat turn-based, story cinematik\n\n📊 Statistik Gaming Indonesia 2024:\n• 95% gamers main mobile game\n• Game MOBA: 45% pemain\n• Battle Royale: 40% pemain\n• Rata-rata main 3-4 jam/hari\n• Esports prize pool: Rp 50+ miliar/tahun\n\nGame favorit kamu yang mana? Mau tips atau strategi? 🏆');
+          }
+          else if (
+            msg.includes('hiburan populer') || 
+            msg.includes('hiburan favorit') || 
+            msg.includes('hiburan apa') || 
+            msg.includes('hiburan dalam kalangan') || 
+            msg.includes('hiburan masyarakat') ||
+            msg.includes('hiburan yang digemari') ||
+            msg.includes('hiburan digemari masyarakat') ||
+            (msg.includes('hiburan') && msg.includes('digemari')) ||
+            (msg.includes('hiburan') && msg.includes('masyarakat')) ||
+            (msg.includes('hiburan') && (msg.includes('populer') || msg.includes('saat ini') || msg.includes('favorit') || msg.includes('kalangan') || msg.includes('sekarang')))
+          ) {
+            resolve('🎭 HIBURAN FAVORIT MASYARAKAT INDONESIA 2024-2025\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n📊 RANKING HIBURAN PALING DIGEMARI:\n\n🥇 1. MEDIA SOSIAL (92% populasi online)\n📱 TikTok: 109 juta pengguna Indonesia\n   • Konten: Dance, comedy, tutorial, storytelling\n   • Durasi: 3-4 jam/hari rata-rata\n   • Creator populer: Awkarin, Keanu Angelo, Pratama Arhan\n\n📸 Instagram: 89 juta pengguna\n   • Konten: Foto, Reels, Stories\n   • Digunakan untuk: Share momen, jualan online\n\n▶️ YouTube: 139 juta pengguna (TERTINGGI!)\n   • Konten: Vlog, gaming, musik, edukasi, podcast\n   • Durasi menonton: 5+ jam/hari\n   • Creator top: Atta Halilintar, Rans, Jess No Limit\n\n🥈 2. MUSIK & HIBURAN AUDIO (78%)\n🎵 Spotify & Streaming:\n   • K-Pop: BTS, Blackpink, NewJeans, Seventeen\n   • Pop Indonesia: Lyodra, Mahalini, Tiara Andini, Juicy Luicy\n   • Dangdut: Via Vallen, Nella Kharisma, Denny Caknan\n   • Rock: Sheila on 7, Noah, Padi Reborn\n\n🎙️ Podcast:\n   • Deddy Corbuzier Podcast\n   • Soleh Solihun Interview\n   • Makna Talks\n   • Topik: Motivasi, comedy, true crime\n\n🥉 3. STREAMING VIDEO (65%)\n📺 Platform:\n   • Netflix: Drama Korea, anime, film Hollywood\n   • Disney+ Hotstar: Marvel, Star Wars, K-Drama\n   • WeTV, Viu: Drama Asia (Thailand, China, Korea)\n   • Vidio: Sinetron lokal, variety show\n\n🎬 Genre Favorit:\n   • Drama Korea (Crash Landing on You, Goblin)\n   • Anime (Attack on Titan, Demon Slayer)\n   • Film Indonesia (KKN di Desa Penari, Pengabdi Setan)\n   • Sinetron (Ikatan Cinta, Cinta Setelah Cinta)\n\n4️⃣ GAMING (60%)\n🎮 Mobile Gaming Dominan:\n   • Mobile Legends: 100+ juta pemain\n   • Free Fire: 150+ juta download\n   • PUBG Mobile: 30+ juta pemain\n   • Durasi: 2-3 jam/hari\n   • Esports jadi karir: Gaji pro player Rp 20-100 juta/bulan!\n\n5️⃣ BUDAYA & SENI TRADISIONAL (35%)\n\n🎭 PERTUNJUKAN TRADISIONAL:\n\n🦁 REOG PONOROGO (Jawa Timur):\n   • Tarian dengan topeng singa raksasa 50kg+\n   • Penari utama: Warok & Jathil\n   • Kapan: Festival budaya, pernikahan, HUT kota\n   • Penonton: 5.000-20.000/acara besar\n   • Pelestarian: 200+ sanggar di Ponorogo\n\n🎭 WAYANG KULIT:\n   • Pertunjukan bayangan boneka kulit sapi\n   • Dalang legendaris: Ki Manteb, Ki Anom Suroto\n   • Cerita: Mahabharata, Ramayana (8-10 jam!)\n   • Penonton: Ritual, pernikahan, khitanan\n   • Modernisasi: Wayang hip-hop, wayang superhero\n\n🎶 SENI TRADISIONAL LAIN:\n   • Angklung (Jawa Barat) - Alat musik bambu\n   • Tari Kecak (Bali) - Tari api 150+ penari\n   • Tari Saman (Aceh) - UNESCO World Heritage\n   • Ludruk (Jawa Timur) - Teater komedi tradisional\n   • Ketoprak (Jawa Tengah) - Drama musikal\n\n━━━━━━━━━━━━━━━━━━━━━━\n\n🎪 TREN HIBURAN HYBRID 2024:\n\n🔥 Fusion Tradisional-Modern:\n   • Gamelan + EDM (DJ Una, Weird Genius)\n   • Wayang + Hip Hop\n   • Angklung versi lagu K-Pop\n   • Reog di opening konser musik\n\n📊 STATISTIK MENARIK:\n\n⏰ Waktu Hiburan Per Hari:\n   • Sosmed: 3-4 jam\n   • Streaming video: 2-3 jam\n   • Gaming: 2-3 jam\n   • Musik: 2 jam\n   • Acara tradisional: 3-4 jam (saat event)\n\n💰 Industri Hiburan Indonesia:\n   • Nilai ekonomi: Rp 60+ triliun/tahun\n   • Content creator income: Rp 5-500 juta/bulan\n   • Esports prize pool: Rp 50+ miliar/tahun\n\n👥 Demografi:\n   • Gen Z (17-25 th): TikTok, gaming, anime\n   • Milenial (26-40 th): YouTube, Netflix, podcast\n   • Gen X & Boomer (40+ th): TV, wayang, budaya tradisional\n\n🌟 KESIMPULAN:\nMasyarakat Indonesia kini menyukai hiburan HYBRID:\n✓ 70% hiburan digital (sosmed, streaming, gaming)\n✓ 30% hiburan offline (tradisi, konser, bioskop)\n✓ Tren: Menggabungkan modern + tradisional\n\nHiburan favorit kamu yang mana? Mau tahu lebih detail tentang topik tertentu? 🎉');
+          }
+          else if (msg.includes('youtuber populer') || (msg.includes('youtuber') && msg.includes('populer'))) {
+            resolve('📺 YouTuber Populer Indonesia:\n\n🎮 Gaming:\n• Jess No Limit - Mobile Legends\n• Frost Diamond - Free Fire\n• MiawAug - Horror Games\n• Windah Basudara - Variety Games\n• Frontal Gaming - GTA V RP\n\n😂 Hiburan:\n• Atta Halilintar - Vlog Family\n• Rans Entertainment - Raffi & Nagita\n• Deddy Corbuzier - Podcast\n• Arief Muhammad - Comedy\n• Raditya Dika - Story & Comedy\n\n📚 Edukasi:\n• Hujan Tanda Tanya - Sains\n• Kok Bisa? - Pengetahuan\n• Jerome Polin - Matematika\n\nSuka nonton channel mana? 🎥');
+          }
+          else if (msg.includes('tiktok populer') || (msg.includes('tiktok') && msg.includes('trend'))) {
+            resolve('📱 TikTok Trends 2024-2025:\n\n🎵 Sound/Lagu Viral:\n• Cupid - Fifty Fifty\n• Angklung Life - James AP\n• Die For You - The Weeknd\n• Komang - Raim Laode\n\n🎭 Content Trending:\n• Dance Challenge\n• Transition Video\n• POV (Point of View)\n• Storytime\n• Food Review\n• Comedy Sketch\n\n👤 Creator Populer:\n• Awkarin - Lifestyle\n• Pratama Arhan - Footballer\n• Keanu Angelo - Comedy\n• Rachel Vennya - Vlog\n\nSuka bikin TikTok juga? 🎬');
+          }
+          else if (msg.includes('mobile legend') || msg.includes('ml')) {
+            resolve('🎮 Mobile Legends! Game MOBA populer nih.\n\nTips main ML:\n• Pilih hero sesuai role (Tank, Mage, Marksman, Fighter, Assassin, Support)\n• Farming dulu, jangan langsung war\n• Ward untuk map awareness\n• Push turret pas musuh respawn\n• Komunikasi tim penting!\n\nHero favorit kamu siapa? Mau tips hero tertentu atau strategi ranked? 💪');
+          }
+          else if (msg.includes('pubg')) {
+            resolve('🎯 PUBG Mobile! Battle royale klasik.\n\nTips menang:\n• Landing di tempat strategis (Pochinki, Military Base)\n• Loot cepat: armor, helm, senjata, medkit\n• Zona aman → selalu di dalam circle\n• Posisi tinggi advantage (bukit, gedung)\n• End game: prone di grass, silent mode\n\nMode favorit kamu? Classic, Arcade, atau TDM? 🏆');
+          }
+          else if (msg.includes('genshin')) {
+            resolve('⚔️ Genshin Impact! Open world RPG keren.\n\nTips:\n• Build karakter: weapon, artifact, talent\n• Elemental reaction penting (Vaporize, Melt)\n• Daily commission + resin jangan lupa\n• Explore untuk chest & puzzle\n• Team comp: DPS, Sub-DPS, Support, Healer\n\nKarakter main kamu siapa? Mau rekomendasi build? ✨');
+          }
+          else if (msg.includes('free fire') || msg.includes('ff')) {
+            resolve('🔥 Free Fire! Battle royale cepat & seru.\n\nTips pro:\n• Karakter: Chrono, Skyler, Kelly (pilih sesuai gaya)\n• Sensitivity setting: cari yang pas\n• Headshot = damage besar\n• Gloo wall untuk proteksi\n• Pet: Rockie/Falco bagus\n\nRank kamu berapa? Mau tips push rank? 💎');
+          }
+          else if (msg.includes('minecraft')) {
+            resolve('⛏️ Minecraft! Game sandbox kreatif.\n\nTips survival:\n• Day 1: kayu, crafting table, pickaxe\n• Night 1: shelter + bed\n• Mining: iron → diamond → netherite\n• Farm: wheat, carrot, potato untuk food\n• Nether → End → Ender Dragon\n\nMode favorit? Survival atau Creative? Mau tips redstone? 🏗️');
+          }
+          else if (msg.includes('anime')) {
+            resolve('📺 Anime! Suka anime genre apa?\n\n🔥 Trending 2024-2025:\n• Jujutsu Kaisen S2 - Action/Supernatural\n• Frieren - Fantasy/Adventure\n• Demon Slayer S4 - Action/Dark Fantasy\n• Spy x Family - Comedy/Action\n• Chainsaw Man - Dark Fantasy\n• Solo Leveling - Action/Fantasy\n\n🏆 Klasik Legendaris:\n• Attack on Titan\n• Death Note\n• Naruto/One Piece\n• Fullmetal Alchemist\n• Hunter x Hunter\n\n❤️ Romance:\n• Your Name (Kimi no Na wa)\n• Horimiya\n• Kaguya-sama Love is War\n\nGenre favorit kamu apa? Mau rekomendasi? 🎌');
+          }
+          else if (msg.includes('film') || msg.includes('movie')) {
+            resolve('🎬 Film Rekomendasi!\n\n🎭 Genre apa yang kamu suka?\n\n🦸 Superhero/Action:\n• Marvel (Avengers, Spider-Man)\n• DC (Batman, Superman)\n• Fast & Furious Series\n• John Wick Series\n• Mission Impossible\n\n🧠 Sci-Fi/Thriller:\n• Inception - Mind-bending\n• Interstellar - Space epic\n• The Matrix - Cyber action\n• Tenet - Time manipulation\n• Oppenheimer - Biography\n\n😱 Horror:\n• The Conjuring Universe\n• A Quiet Place\n• Get Out\n• Hereditary\n\n😂 Comedy:\n• Deadpool\n• The Hangover\n• Jumanji\n\n🇮🇩 Film Indonesia:\n• Pengabdi Setan\n• KKN di Desa Penari\n• Dilan 1990\n• Laskar Pelangi\n\nMau rekomendasi film spesifik? 🍿');
+          }
+          else if (msg.includes('musik populer') || (msg.includes('musik') && msg.includes('populer'))) {
+            resolve('🎵 Musik Populer 2024-2025:\n\n🌍 International:\n• Pop: Taylor Swift, Olivia Rodrigo, Ariana Grande\n• Hip Hop: Drake, Travis Scott, 21 Savage\n• K-Pop: BTS, Blackpink, NewJeans, Stray Kids\n• EDM: Martin Garrix, Marshmello, The Chainsmokers\n\n🇮🇩 Indonesia:\n• Pop: Lyodra, Tiara Andini, Mahalini\n• Rock: Sheila on 7, Padi Reborn\n• Hip Hop: Rich Brian, Ramengvrl\n• Indie: Tulus, Nadin Amizah, Pamungkas\n\n🎧 Lagu Viral:\n• Komang - Raim Laode\n• Sat Sat Sat - Weird Genius\n• Cupid - Fifty Fifty\n• Die For You - The Weeknd\n\nGenre favorit kamu apa? 🎶');
+          }
+          
+          // === MATEMATIKA ===
+          else if (msg.includes('matematika') || msg.includes('mtk') || msg.includes('hitung')) {
+            resolve('🔢 Matematika! Topik apa yang ingin dipelajari?\n\n• Aljabar (persamaan, pertidaksamaan)\n• Geometri (bangun datar, ruang)\n• Trigonometri (sin, cos, tan)\n• Kalkulus (limit, turunan, integral)\n• Statistika (mean, median, modus)\n\nAda soal yang mau ditanyakan? 📐');
+          }
+          else if (msg.includes('pythagoras')) {
+            resolve('📐 Teorema Pythagoras untuk segitiga siku-siku:\n\na² + b² = c²\n\nKeterangan:\n• a, b = sisi siku-siku\n• c = sisi miring (hipotenusa)\n\nContoh:\nJika a=3, b=4, maka:\nc² = 3² + 4² = 9 + 16 = 25\nc = √25 = 5\n\nMau coba soal lain? 📏');
+          }
+          
+          // === TERIMA KASIH ===
+          else if (msg.includes('terima kasih') || msg.includes('makasih') || msg.includes('thanks')) {
+            resolve('Sama-sama! Senang bisa membantu. Kalau ada pertanyaan lagi tentang pelajaran, game, atau topik lainnya, jangan ragu tanya ya! 😊');
+          }
+          
+          // === DEFAULT SMART RESPONSE ===
+          else {
+            resolve(`Pertanyaan menarik tentang "${pesan}"! 🤔\n\nSaya bisa bantu dengan topik:\n📚 Pelajaran (Biologi, Kimia, Matematika, Fisika)\n🎮 Game (ML, PUBG, Genshin, FF, Minecraft)\n📺 Hiburan (Anime, Film)\n\nCoba tanya lebih spesifik ya, atau kasih tahu topik apa yang ingin kamu bahas! 💬`);
+          }
+        }, 1000);
+      });
+    }
+
+    // Navigation Functions
+    function toggleMenu() {
+      const menu = document.getElementById('navMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    function mulaiChat() {
+      // Buat ID chat baru
+      chatIdSekarang = Date.now();
+      document.getElementById('landingPage').style.display = 'none';
+      document.getElementById('chatPage').style.display = 'flex';
+      tampilkanPesan();
+    }
+
+    function keluarChat() {
+      // Cek apakah ada percakapan yang bisa disimpan
+      if (pesanChat.length > 2) { // Lebih dari greeting awal
+        // Buat dialog konfirmasi custom
+        const modalKonfirmasi = document.createElement('div');
+        modalKonfirmasi.style.cssText = 'position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 200; display: flex; align-items: center; justify-center; padding: 1rem;';
+        modalKonfirmasi.innerHTML = `
+          <div style="background: linear-gradient(to bottom right, rgb(15 23 42), rgb(88 28 135)); border-radius: 1.5rem; padding: 2rem; max-width: 500px; width: 100%; border: 1px solid rgba(168, 85, 247, 0.3);">
+            <h3 style="font-size: 1.5rem; font-weight: bold; color: rgb(192 132 252); margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+              💬 Simpan Percakapan?
+            </h3>
+            <p style="color: white; margin-bottom: 0.5rem;">
+              Anda memiliki <strong>${pesanChat.length} pesan</strong> dalam percakapan ini.
+            </p>
+            <p style="color: rgb(209 213 219); margin-bottom: 1.5rem; font-size: 0.875rem;">
+              Simpan untuk mengaksesnya nanti dari menu "Riwayat Percakapan"
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+              <button onclick="simpanDanKeluar()" style="width: 100%; background: linear-gradient(to right, rgb(34 197 94), rgb(16 185 129)); padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 600; transition: transform 0.2s; border: none; color: white; cursor: pointer;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                💾 Simpan & Keluar
+              </button>
+              <button onclick="keluarTanpaSimpan()" style="width: 100%; background: linear-gradient(to right, rgb(239 68 68), rgb(220 38 38)); padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 600; transition: transform 0.2s; border: none; color: white; cursor: pointer;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                🗑️ Buang & Keluar
+              </button>
+              <button onclick="batalKeluar()" style="width: 100%; background: rgba(255,255,255,0.1); padding: 0.75rem 1.5rem; border-radius: 9999px; font-weight: 600; border: 2px solid rgba(168, 85, 247, 0.5); color: white; cursor: pointer;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">
+                ↩️ Lanjut Chat
+              </button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(modalKonfirmasi);
+      } else {
+        // Langsung keluar jika tidak ada percakapan
+        keluarTanpaSimpan();
+      }
+    }
+
+    function simpanDanKeluar() {
+      simpanRiwayat();
+      
+      // Hapus modal konfirmasi
+      const modal = document.body.querySelector('div[style*="position: fixed"]');
+      if (modal) modal.remove();
+      
+      // Tampilkan notifikasi sukses
+      const notif = document.createElement('div');
+      notif.style.cssText = 'position: fixed; top: 20px; right: 20px; background: linear-gradient(to right, rgb(34 197 94), rgb(16 185 129)); color: white; padding: 1rem 1.5rem; border-radius: 0.5rem; z-index: 300; font-weight: 600; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); animation: slideIn 0.3s ease-out;';
+      notif.innerHTML = '✅ Percakapan berhasil disimpan!<br><small style="font-weight: 400; opacity: 0.9;">Lihat di Riwayat Percakapan</small>';
+      document.body.appendChild(notif);
+      
+      setTimeout(() => {
+        notif.remove();
+      }, 3000);
+      
+      // Keluar ke landing page
+      document.getElementById('chatPage').style.display = 'none';
+      document.getElementById('landingPage').style.display = 'block';
+      resetChat();
+    }
+
+    function keluarTanpaSimpan() {
+      // Hapus modal jika ada
+      const modal = document.body.querySelector('div[style*="position: fixed"]');
+      if (modal) modal.remove();
+      
+      // Keluar tanpa simpan
+      document.getElementById('chatPage').style.display = 'none';
+      document.getElementById('landingPage').style.display = 'block';
+      resetChat();
+    }
+
+    function batalKeluar() {
+      // Hapus modal konfirmasi dan tetap di chat
+      const modal = document.body.querySelector('div[style*="position: fixed"]');
+      if (modal) modal.remove();
+    }
+
+    function bukaKontak() {
+      document.getElementById('modalKontak').style.display = 'flex';
+    }
+
+    function tutupKontak() {
+      document.getElementById('modalKontak').style.display = 'none';
+    }
+
+    function bukaRiwayat() {
+      document.getElementById('modalRiwayat').style.display = 'flex';
+      tampilkanRiwayat();
+    }
+
+    function tutupRiwayat() {
+      document.getElementById('modalRiwayat').style.display = 'none';
+    }
+
+    // Chat Functions
+    function tampilkanPesan() {
+      const container = document.getElementById('chatMessages');
+      container.innerHTML = '';
+      
+      pesanChat.forEach(msg => {
+        const div = document.createElement('div');
+        div.className = `flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'} animate-message`;
+        div.innerHTML = `
+          <div class="max-w-[80%] p-4 rounded-2xl shadow-lg ${msg.role === 'user' 
+            ? 'bg-gradient-to-r from-purple-500 to-pink-600 text-white' 
+            : 'bg-white/10 text-white border border-white/20'}">
+            <p class="whitespace-pre-wrap">${msg.text}</p>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function kirimPesan() {
+      if (sedangMemuat) return;
+      
+      const input = document.getElementById('chatInput');
+      const pesanUser = input.value.trim();
+      if (!pesanUser) return;
+
+      sedangMemuat = true;
+      input.value = '';
+      input.disabled = true;
+
+      pesanChat.push({ role: 'user', text: pesanUser });
+      tampilkanPesan();
+
+      const container = document.getElementById('chatMessages');
+      const loadingDiv = document.createElement('div');
+      loadingDiv.className = 'flex justify-start animate-message';
+      loadingDiv.id = 'loading';
+      loadingDiv.innerHTML = `
+        <div class="bg-white/10 text-white border border-white/20 p-4 rounded-2xl">
+          <span class="animate-pulse">Arekbot sedang mengetik...</span>
+        </div>
+      `;
+      container.appendChild(loadingDiv);
+
+      const respon = await getResponAI(pesanUser);
+      
+      document.getElementById('loading').remove();
+      pesanChat.push({ role: 'bot', text: respon });
+      tampilkanPesan();
+
+      sedangMemuat = false;
+      input.disabled = false;
+      input.focus();
+    }
+
+    function resetChat() {
+      pesanChat = [
+        { role: 'user', text: 'Halo Arekbot!' },
+        { role: 'bot', text: 'Halo! Saya Arekbot, asisten AI pintar dari Jawa Timur. Saya bisa bantu kamu dengan berbagai hal - mulai dari pelajaran, teknologi, hiburan, game, anime, atau topik apapun yang kamu mau bahas! Ada yang bisa saya bantu?' }
+      ];
+      chatIdSekarang = null;
+    }
+
+    function simpanRiwayat() {
+      if (pesanChat.length <= 2) return; // Jangan simpan kalau cuma greeting
+      
+      const judul = buatJudulOtomatis();
+      
+      riwayatChat.unshift({
+        id: chatIdSekarang || Date.now(),
+        waktu: new Date().toLocaleString('id-ID', {
+          day: '2-digit',
+          month: 'long',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        }),
+        judul: judul,
+        pesan: [...pesanChat],
+        jumlah: pesanChat.length
+      });
+      
+      simpanRiwayatKeStorage();
+      console.log('✅ Chat disimpan:', judul);
+    }
+
+    function buatJudulOtomatis() {
+      // Ambil pertanyaan pertama user (skip greeting)
+      for (let i = 0; i < pesanChat.length; i++) {
+        if (i > 0 && pesanChat[i].role === 'user') {
+          let text = pesanChat[i].text;
+          // Potong jika terlalu panjang
+          if (text.length > 40) {
+            text = text.substring(0, 40) + '...';
+          }
+          return text;
+        }
+      }
+      return 'Percakapan dengan Arekbot';
+    }
+
+    function tampilkanRiwayat() {
+      const container = document.getElementById('riwayatContent');
+      if (riwayatChat.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12">
+            <div class="text-6xl mb-4">📭</div>
+            <p class="text-gray-400 text-lg mb-2">Belum ada riwayat percakapan</p>
+            <p class="text-gray-500 text-sm">Mulai chat dan simpan untuk melihat riwayat</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="mb-6 flex justify-between items-center">
+            <p class="text-white">Total: ${riwayatChat.length} percakapan tersimpan</p>
+            <button onclick="hapusSemuaRiwayat()" class="bg-red-500/20 hover:bg-red-500/40 px-4 py-2 rounded-full text-sm transition border border-red-500/50">
+              🗑️ Hapus Semua
+            </button>
+          </div>
+        ` + riwayatChat.map(item => `
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 mb-4 hover:bg-white/10 transition">
+            <div class="flex justify-between items-start mb-3">
+              <div class="flex-1">
+                <h3 class="text-purple-400 font-bold text-lg mb-1">💬 ${item.judul}</h3>
+                <p class="text-gray-400 text-sm mb-2">📅 ${item.waktu}</p>
+                <p class="text-gray-300 text-sm">📊 ${item.jumlah} pesan</p>
+              </div>
+            </div>
+            <div class="flex gap-2 mt-4">
+              <button onclick="bukaRiwayatChat(${item.id})" class="flex-1 bg-purple-500/20 hover:bg-purple-500/40 px-4 py-2 rounded-full text-sm transition border border-purple-500/50">
+                📂 Buka & Lanjutkan
+              </button>
+              <button onclick="lihatRiwayatChat(${item.id})" class="bg-blue-500/20 hover:bg-blue-500/40 px-4 py-2 rounded-full text-sm transition border border-blue-500/50">
+                👁️ Lihat
+              </button>
+              <button onclick="hapusRiwayat(${item.id})" class="bg-red-500/20 hover:bg-red-500/40 px-4 py-2 rounded-full text-sm transition border border-red-500/50">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function bukaRiwayatChat(id) {
+      const item = riwayatChat.find(r => r.id === id);
+      if (item) {
+        pesanChat = [...item.pesan];
+        chatIdSekarang = item.id;
+        tutupRiwayat();
+        mulaiChat();
+        alert('✅ Percakapan dimuat!\n\nAnda bisa melanjutkan chat dari sini.');
+      }
+    }
+
+    function lihatRiwayatChat(id) {
+      const item = riwayatChat.find(r => r.id === id);
+      if (item) {
+        let preview = `📋 PREVIEW PERCAKAPAN\n\n`;
+        preview += `Judul: ${item.judul}\n`;
+        preview += `Waktu: ${item.waktu}\n`;
+        preview += `Jumlah Pesan: ${item.jumlah}\n\n`;
+        preview += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        
+        item.pesan.slice(0, 6).forEach((msg, i) => {
+          const sender = msg.role === 'user' ? '👤 Kamu' : '🤖 Arekbot';
+          preview += `${sender}:\n${msg.text}\n\n`;
+        });
+        
+        if (item.pesan.length > 6) {
+          preview += `... dan ${item.pesan.length - 6} pesan lainnya\n\n`;
+        }
+        
+        preview += `━━━━━━━━━━━━━━━━━━━━━━\n\n`;
+        preview += `Klik "Buka & Lanjutkan" untuk melanjutkan percakapan ini.`;
+        
+        alert(preview);
+      }
+    }
+
+    function hapusRiwayat(id) {
+      if (confirm('🗑️ Hapus percakapan ini?\n\nPercakapan akan dihapus permanen.')) {
+        riwayatChat = riwayatChat.filter(item => item.id !== id);
+        simpanRiwayatKeStorage();
+        tampilkanRiwayat();
+        alert('✅ Percakapan dihapus!');
+      }
+    }
+
+    function hapusSemuaRiwayat() {
+      if (confirm('⚠️ HAPUS SEMUA RIWAYAT?\n\nSemua percakapan akan dihapus permanen.\n\nAnda yakin?')) {
+        if (confirm('Konfirmasi sekali lagi: Hapus SEMUA riwayat?')) {
+          riwayatChat = [];
+          simpanRiwayatKeStorage();
+          tampilkanRiwayat();
+          alert('✅ Semua riwayat dihapus!');
+        }
+      }
+    }
+
+    // Event Listeners
+    document.getElementById('chatInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        kirimPesan();
+      }
+    });
+
+    // Auto-save setiap 5 menit jika ada chat aktif
+    setInterval(function() {
+      if (chatIdSekarang && pesanChat.length > 2) {
+        // Update riwayat yang sudah ada
+        const index = riwayatChat.findIndex(r => r.id === chatIdSekarang);
+        if (index !== -1) {
+          riwayatChat[index].pesan = [...pesanChat];
+          riwayatChat[index].jumlah = pesanChat.length;
+          simpanRiwayatKeStorage();
+          console.log('💾 Auto-save: percakapan diupdate');
+        }
+      }
+    }, 300000); // 5 menit
+
+    console.log('✅ Arekbot siap digunakan! Riwayat akan disimpan otomatis.');
+  </script>
+</body>
+</html>
